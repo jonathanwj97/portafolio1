@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portafolio web de Jonathan Rea, Tecnólogo en Desarrollo de Software especializado en desarrollo web, bases de datos y soluciones digitales."
+    />
+    <title>Jonathan Rea | Portafolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="ambient-3d" aria-hidden="true">
+      <span class="ambient-plane plane-one"></span>
+      <span class="ambient-plane plane-two"></span>
+      <span class="ambient-orb orb-one"></span>
+      <span class="ambient-orb orb-two"></span>
+      <span class="ambient-ring ring-one"></span>
+      <span class="ambient-ring ring-two"></span>
+      <span class="ambient-cube cube-one"></span>
+      <span class="ambient-cube cube-two"></span>
+    </div>
+
+    <header class="site-header" id="top">
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="brand" href="#top" aria-label="Ir al inicio">
+          <span class="brand-mark">JR</span>
+          <span>Jonathan Rea</span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="nav-links" data-nav-links>
+          <a href="#sobre-mi">Sobre mí</a>
+          <a href="#habilidades">Habilidades</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#experiencia">Experiencia</a>
+          <a href="#contacto">Contacto</a>
+          <button class="theme-toggle" type="button" aria-label="Cambiar tema" data-theme-toggle>
+            ☾
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero section">
+        <div class="hero-content">
+          <p class="eyebrow">Disponible para empleo junior, prácticas o proyectos freelance</p>
+
+          <h1>
+            Hola, soy <span>Jonathan Rea</span>. Desarrollo soluciones web modernas, funcionales y bien presentadas.
+          </h1>
+
+          <p class="hero-copy">
+            Tecnólogo en Desarrollo de Software con conocimientos en desarrollo web, bases de datos,
+            JavaScript, Python, PHP y MySQL. Me enfoco en crear proyectos claros, útiles y orientados
+            a resolver necesidades reales.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button primary" href="#proyectos">Ver proyectos</a>
+            <a class="button secondary" href="#contacto">Contactarme</a>
+          </div>
+
+          <dl class="stats" aria-label="Resumen profesional">
+            <div>
+              <dt>5+</dt>
+              <dd>Proyectos</dd>
+            </div>
+            <div>
+              <dt>8+</dt>
+              <dd>Tecnologías</dd>
+            </div>
+            <div>
+              <dt>100%</dt>
+              <dd>Aprendizaje continuo</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-media" aria-label="Espacio de trabajo creativo">
+          <img src="assets/portfolio-hero.png" alt="Escritorio moderno con laptop y notas de trabajo" />
+        </div>
+      </section>
+
+      <section class="section about" id="sobre-mi">
+        <div class="section-heading">
+          <p class="eyebrow">Sobre mí</p>
+          <h2>Perfil profesional</h2>
+        </div>
+
+        <div class="about-grid">
+          <p>
+            Soy Tecnólogo en Desarrollo de Software, graduado del Instituto Tecnológico Universitario ISMAC.
+            Me interesa crear soluciones digitales que combinen lógica, diseño, funcionalidad y una buena
+            experiencia para el usuario.
+          </p>
+
+          <p>
+            Tengo conocimientos en desarrollo web, bases de datos, aplicaciones, seguridad informática e
+            inteligencia artificial. Me considero una persona responsable, adaptable y con facilidad para
+            aprender nuevas tecnologías.
+          </p>
+        </div>
+      </section>
+
+      <section class="section skills" id="habilidades">
+        <div class="section-heading">
+          <p class="eyebrow">Habilidades</p>
+          <h2>Tecnologías y áreas que manejo</h2>
+        </div>
+
+        <div class="skill-grid">
+          <article class="skill-card">
+            <span class="icon">⌘</span>
+            <h3>Desarrollo Web</h3>
+            <p>HTML, CSS, JavaScript, interfaces responsivas, estructura web y buenas prácticas visuales.</p>
+          </article>
+
+          <article class="skill-card">
+            <span class="icon">▣</span>
+            <h3>Bases de Datos</h3>
+            <p>Conocimientos en MySQL, Firebase y organización de información para proyectos web y académicos.</p>
+          </article>
+
+          <article class="skill-card">
+            <span class="icon">◇</span>
+            <h3>Programación</h3>
+            <p>Experiencia académica y personal con JavaScript, Python, PHP, Kotlin y C++.</p>
+          </article>
+
+          <article class="skill-card">
+            <span class="icon">↗</span>
+            <h3>Herramientas</h3>
+            <p>Uso de Visual Studio Code, Android Studio, XAMPP, VirtualBox, Git y entornos de desarrollo.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section projects" id="proyectos">
+        <div class="section-heading">
+          <p class="eyebrow">Proyectos</p>
+          <h2>Trabajos destacados</h2>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card featured">
+            <div class="project-top">
+              <span>Web / Energía solar</span>
+              <a
+                href="Proyectos/ProyectoTesis%20(3)/ProyectoTesis%20(3)/ProyectoTesis/public/index.html"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Abrir proyecto EcoPowerGrid"
+              >
+                Abrir
+              </a>
+            </div>
+
+            <h3>EcoPowerGrid</h3>
+            <p>
+              Sitio web orientado al aprendizaje sobre energía solar y simulación de inclinación de paneles
+              solares, mostrando cómo distintos factores pueden influir en la eficiencia energética.
+            </p>
+
+            <div class="tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>Simulación</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span>Web / Reservas</span>
+              <a
+                href="Proyectos/reservas%201/reservas/capturas.html"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Ver capturas del proyecto Reservas de Hotelería"
+              >
+                Ver capturas
+              </a>
+            </div>
+
+            <h3>Reservas de Hotelería</h3>
+            <p>
+              Sistema web enfocado en la gestión de reservas, organización de información de clientes y
+              presentación clara de disponibilidad y servicios.
+            </p>
+
+            <div class="project-preview" aria-label="Vista previa visual de Reservas de Hotelería">
+              <img src="assets/iniciohotel.png" alt="Inicio del proyecto de reservas" data-lightbox-image />
+              <img src="assets/reservashotel.png" alt="Formulario de reservas del proyecto de hotelería" data-lightbox-image />
+              <img src="assets/habitacioneshotel.png" alt="Habitaciones del proyecto de hotelería" data-lightbox-image />
+            </div>
+
+            <div class="tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>Responsive</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="section experience" id="experiencia">
+        <div class="section-heading">
+          <p class="eyebrow">Experiencia</p>
+          <h2>Mi recorrido hasta ahora</h2>
+        </div>
+
+        <div class="timeline">
+          <article>
+            <time>2025 - Actualidad</time>
+            <div>
+              <h3>Desarrollador Web y de Software Freelance</h3>
+              <p>
+                Desarrollo de páginas web, interfaces, proyectos académicos, bases de datos y soluciones digitales
+                utilizando tecnologías como HTML, CSS, JavaScript, PHP y MySQL.
+              </p>
+            </div>
+          </article>
+
+          <article>
+            <time>2023 - 2025</time>
+            <div>
+              <h3>Tecnólogo en Desarrollo de Software</h3>
+              <p>
+                Formación técnica en programación, desarrollo web, bases de datos, aplicaciones, análisis de
+                sistemas y fundamentos de tecnología.
+              </p>
+            </div>
+          </article>
+
+          <article>
+            <time>Actualidad</time>
+            <div>
+              <h3>Aprendizaje continuo</h3>
+              <p>
+                Fortalecimiento de conocimientos en desarrollo web, inteligencia artificial, seguridad informática
+                y construcción de proyectos demostrables.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section contact" id="contacto">
+        <div>
+          <p class="eyebrow">Contacto</p>
+          <h2>Conversemos sobre una oportunidad o proyecto</h2>
+          <p>
+            Estoy abierto a oportunidades junior, prácticas profesionales, proyectos freelance o colaboraciones
+            relacionadas con desarrollo web y soluciones digitales.
+          </p>
+        </div>
+
+        <div class="contact-links">
+          <a href="mailto:jrea2004wj97@gmail.com">jrea2004wj97@gmail.com</a>
+          <a href="https://www.linkedin.com/in/jonathan-rea-06b60a368/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-main">
+        <a class="footer-brand" href="#top" aria-label="Ir al inicio">
+          <span class="brand-mark">JR</span>
+          <span>
+            <strong>Jonathan Rea</strong>
+            <small>Portafolio personal</small>
+          </span>
+        </a>
+
+        <p>
+          Gracias por visitar mi portafolio. Cada proyecto representa práctica, aprendizaje y ganas de seguir
+          creciendo como desarrollador.
+        </p>
+      </div>
+
+      <div class="footer-note">
+        <span>Enfoque</span>
+        <strong>Interfaces claras, código ordenado y soluciones útiles.</strong>
+      </div>
+
+      <div class="footer-stack" aria-label="Tecnologías principales">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>Python</span>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span data-year></span> Jonathan Rea. Portafolio personal.</p>
+        <a class="back-top" href="#top">Volver arriba</a>
+      </div>
+    </footer>
+
+    <div class="image-lightbox" data-lightbox hidden>
+      <button class="lightbox-close" type="button" aria-label="Cerrar imagen ampliada" data-lightbox-close>×</button>
+      <img src="" alt="" data-lightbox-img />
+      <p data-lightbox-caption></p>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

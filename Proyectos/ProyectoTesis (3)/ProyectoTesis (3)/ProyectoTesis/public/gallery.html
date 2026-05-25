@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Galería - EcoPowerGrid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #c1aa4b;
+      --dark: #111;
+      --light: #f5f5f5;
+      --overlay: rgba(0,0,0,0.8);
+    }
+   
+    html, body { height: 100%; margin: 0; }
+    body { display: flex; flex-direction: column; font-family: 'Roboto', sans-serif; color: var(--dark); background: var(--light); }
+    .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 1rem 0; flex: 1; }
+
+   
+    .navbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: var(--dark);
+      z-index: 10;
+    }
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+    .navbar .logo {
+      display: flex; align-items: center;
+      color: var(--light);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .navbar .logo img {
+      width: 50px; margin-right: 0.5rem;
+      transition: transform 0.2s ease;
+    }
+    
+    .navbar .logo img:hover {
+      transform: scale(1.1);
+    }
+    .navbar nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    .navbar nav ul li a {
+      color: var(--light);
+      font-weight: 500;
+      text-decoration: none; 
+      transition: color 0.3s;
+    }
+    .navbar nav ul li a:hover,
+    .navbar nav ul li a.active {
+      color: var(--gold);
+    }
+    .navbar .contact {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+        text-decoration: none;
+      font-weight: 500;
+    }
+    .navbar .contact img { width: 20px; }
+
+   
+    section.gallery { padding-top: 5rem; }
+
+   
+    .gallery-header {
+      text-align: center;
+      margin: 2rem 0 1rem;
+    }
+    .gallery-header p {
+      letter-spacing: 4px;
+      color: #888;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .gallery-header h2 {
+      font-size: 2.5rem;
+      color: var(--dark);
+    }
+
+  
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      flex-shrink: 0;
+      display: block;
+      transition: transform 0.3s;
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-caption {
+      padding: 0.75rem;
+      text-align: center;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+   
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--overlay);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      flex-direction: column;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .lightbox .caption {
+      margin-top: 1rem;
+      color: #fff;
+      font-size: 1rem;
+    }
+    .lightbox .close {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+    }
+
+   
+    .footer {
+      background: var(--dark);
+      color: var(--light);
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="./img/logogrid.png" alt="Logo EcoPower Grid">
+        EcoPowerGrid
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#features">Servicios</a></li>
+          <li><a href="index.html#benefits">Beneficios</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+          <li><a href="index.html#motivation">Sobre Nosotros</a></li>
+          <li><a href="./Aula.html">Aula</a></li>
+          <li><a href="gallery.html" class="active">Galería</a></li>
+        </ul>
+      </nav>
+      <a href="https://wa.me/593990573405" class="contact" target="_blank" rel="noopener noreferrer">
+  <img src="https://img.icons8.com/ios-filled/50/000000/whatsapp.png" alt="WhatsApp">
+  +593 99 057 3405
+</a>
+    </div>
+  </header>
+
+  
+  <section class="container gallery">
+    <div class="gallery-header">
+      <p>NUESTRA GALERÍA</p>
+      <h2>Proyectos y paneles instalados</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="./img/foto1.jfif" alt="Instalación residencial">
+        <div class="gallery-caption">Equipo de trabajo</div>
+      </div>
+      <div class="gallery-item">
+        <img src="./img/foto2.jfif" alt="Planta solar industrial">
+        <div class="gallery-caption">Paneles solares instalados</div>
+      </div>
+      <div class="gallery-item">
+        <img src="./img/foto3.jfif" alt="Mantenimiento inversor">
+        <div class="gallery-caption">Monitoreo</div>
+      </div>
+      <div class="gallery-item">
+        <img src="./img/foto4.jfif" alt="Monitoreo remoto">
+        <div class="gallery-caption">Monitoreo remoto</div>
+      </div>
+      <div class="gallery-item">
+        <img src="./img/foto5.jfif" alt="Techo comercial">
+        <div class="gallery-caption">Paneles en el techo de la institucion</div>
+      </div>
+      <div class="gallery-item">
+        <img src="./img/foto6.jfif" alt="Instalación residencial">
+        <div class="gallery-caption">Vista de aula</div>
+      </div>
+      <div class="gallery-item">
+        <img src="./img/foto7.jfif" alt="Instalación residencial">
+        <div class="gallery-caption">Instalación de caja de conexiones</div>
+      </div>
+      <div class="gallery-item">
+        <img src="./img/foto8.jpg" alt="Instalación residencial">
+        <div class="gallery-caption">Instalación</div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <div id="lightbox" class="lightbox">
+    <span class="close">&times;</span>
+    <img class="lightbox-img" src="" alt="Ampliación"/>
+    <div class="caption"></div>
+  </div>
+
+
+  <footer class="footer">
+    © 2025 EcoPowerGrid. Todos los derechos reservados.
+  </footer>
+
+  <script>
+    // Abrir lightbox
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        const caption = item.querySelector('.gallery-caption').innerText;
+        const lb = document.getElementById('lightbox');
+        lb.querySelector('.lightbox-img').src = img.src;
+        lb.querySelector('.caption').innerText = caption;
+        lb.style.display = 'flex';
+      });
+    });
+    // Cerrar lightbox
+    document.querySelector('.lightbox .close').onclick = () => {
+      document.getElementById('lightbox').style.display = 'none';
+    };
+    document.getElementById('lightbox').onclick = e => {
+      if (e.target.id === 'lightbox') e.target.style.display = 'none';
+    };
+  </script>
+</body>
+</html>

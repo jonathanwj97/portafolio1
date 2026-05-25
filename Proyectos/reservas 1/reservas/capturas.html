@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reservas de Hoteleria | Capturas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="capturas.css" />
+  </head>
+  <body>
+    <header class="gallery-header">
+      <a href="../../../index.html">Volver al portafolio</a>
+      <span>Reservas de Hoteleria</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Galeria del proyecto</p>
+        <h1>Capturas y recursos visuales del sistema de reservas.</h1>
+        <p>
+          Esta vista muestra el apartado visual del proyecto sin requerir XAMPP, PHP ni base de datos.
+          Es una galeria enfocada en presentar el diseno, habitaciones y elementos graficos del sistema.
+        </p>
+      </section>
+
+      <section class="gallery-grid" aria-label="Imagenes del proyecto">
+        <figure class="wide">
+          <img src="../../../assets/iniciohotel.png" alt="Inicio real del sistema hotelero" data-lightbox-image />
+          <figcaption>Portada principal del hotel</figcaption>
+        </figure>
+
+        <figure class="wide">
+          <img src="../../../assets/reservashotel.png" alt="Formulario real de reservas del sistema hotelero" data-lightbox-image />
+          <figcaption>Formulario de disponibilidad</figcaption>
+        </figure>
+
+        <figure class="wide">
+          <img src="../../../assets/diseñohotel.png" alt="Servicios e instalaciones del sistema hotelero" data-lightbox-image />
+          <figcaption>Servicios e instalaciones</figcaption>
+        </figure>
+
+        <figure class="wide">
+          <img src="../../../assets/habitacioneshotel.png" alt="Listado real de habitaciones del proyecto hotelero" data-lightbox-image />
+          <figcaption>Habitaciones y suites</figcaption>
+        </figure>
+      </section>
+    </main>
+
+    <div class="image-lightbox" data-lightbox hidden>
+      <button class="lightbox-close" type="button" aria-label="Cerrar imagen ampliada" data-lightbox-close>×</button>
+      <img src="" alt="" data-lightbox-img />
+      <p data-lightbox-caption></p>
+    </div>
+
+    <script>
+      const lightbox = document.querySelector("[data-lightbox]");
+      const lightboxImage = document.querySelector("[data-lightbox-img]");
+      const lightboxCaption = document.querySelector("[data-lightbox-caption]");
+      const lightboxClose = document.querySelector("[data-lightbox-close]");
+
+      const openLightbox = (image) => {
+        lightboxImage.src = image.currentSrc || image.src;
+        lightboxImage.alt = image.alt;
+        lightboxCaption.textContent = image.alt;
+        lightbox.hidden = false;
+        document.body.style.overflow = "hidden";
+      };
+
+      const closeLightbox = () => {
+        lightbox.hidden = true;
+        lightboxImage.src = "";
+        document.body.style.overflow = "";
+      };
+
+      document.querySelectorAll("[data-lightbox-image]").forEach((image) => {
+        image.addEventListener("click", () => openLightbox(image));
+        image.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openLightbox(image);
+          }
+        });
+        image.setAttribute("tabindex", "0");
+        image.setAttribute("role", "button");
+      });
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) {
+          closeLightbox();
+        }
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !lightbox.hidden) {
+          closeLightbox();
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Panel Admin • EcoPowerGrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family:'Roboto',sans-serif; margin:0; padding:2rem; background:#f5f5f5; }
+    header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; }
+    .user-info { display:flex; align-items:center; gap:.75rem; }
+    .user-info span { font-weight:500; }
+    .btn { cursor:pointer; display:inline-block; padding:.5rem 1rem; background:#c1aa4b; color:#111; border:none; border-radius:4px; text-decoration:none; font-weight:500; }
+    .btn.logout { background:#e74c3c; color:#fff; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.5rem; margin:2rem 0; }
+    .card { background:#fff; padding:1.5rem; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); text-align:center; }
+    .card h2 { margin:0; font-size:2rem; color:#c1aa4b; }
+    table { width:100%; border-collapse:collapse; margin-top:2rem; }
+    th,td { padding:.75rem; border:1px solid #ddd; text-align:left; }
+    th { background:#111; color:#fff; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>👋 Bienvenido al Panel Administrativo</h1>
+      <p id="welcomeSubtitle">Aquí podrás ver estadísticas, gestionar usuarios, controlar contenido y más.</p>
+    </div>
+    <div class="user-info">
+      <!-- Aquí se inyectará el nombre del admin -->
+      <img src="https://img.icons8.com/ios-filled/24/000000/user-male-circle.png" alt="Avatar" />
+      <span id="currentUserName">—</span>
+      <a href="/logout" class="btn logout">Cerrar sesión</a>
+      <a href="/"       class="btn">Volver al sitio</a>
+    </div>
+  </header>
+
+  <!-- Estadísticas rápidas -->
+  <div class="cards">
+    <div class="card"><h2 id="totalUsers">–––</h2><p>Administradores</p></div>
+    <div class="card"><h2 id="totalVisits">–––</h2><p>Visitas totales</p></div>
+    <div class="card"><h2 id="simCount">–––</h2><p>Simulaciones realizadas</p></div>
+  </div>
+
+  <!-- Gráfico -->
+  <div style="max-width:400px;margin:0 auto 2rem;">
+    <canvas id="statsChart"></canvas>
+  </div>
+
+  <!-- Gestión de admins -->
+  <button id="addAdminBtn" class="btn">➕ Agregar administrador</button>
+  <h2>Usuarios</h2>
+  <table>
+    <thead>
+      <tr><th>Usuario</th><th>Rol</th><th>Acciones</th></tr>
+    </thead>
+    <tbody id="usersTable"></tbody>
+  </table>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  let chart;
+
+  async function loadStats() {
+    const resp = await fetch('/api/admin/stats');
+    if (!resp.ok) return console.error(resp.statusText);
+    const { adminsCount, visits, simulations, admins, currentUser } = await resp.json();
+
+    // 1) Nombre del admin
+    document.getElementById('currentUserName').textContent = currentUser || 'Desconocido';
+
+    // 2) Cards
+    document.getElementById('totalUsers').textContent  = adminsCount;
+    document.getElementById('totalVisits').textContent = visits;
+    document.getElementById('simCount').textContent    = simulations;
+
+    // 3) Tabla
+    const tbody = document.getElementById('usersTable');
+    tbody.innerHTML = '';
+    admins.forEach(a => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${a.username}</td>
+        <td>${a.role}</td>
+        <td>
+          <button class="btn edit-btn"   data-user="${a.username}">Editar</button>
+          <button class="btn delete-btn" data-user="${a.username}" style="margin-left:.5rem; background:#e74c3c; color:#fff;">Borrar</button>
+        </td>`;
+      tbody.appendChild(tr);
+    });
+
+    // 4) Listeners de Editar/Borrar
+    document.querySelectorAll('.delete-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const user = btn.dataset.user;
+        if (!confirm(`¿Borrar al admin "${user}"?`)) return;
+        const res = await fetch(`/api/admin/${user}`, { method: 'DELETE' });
+        if (!res.ok) return alert('Error borrando administrador');
+        await loadStats();
+      });
+    });
+
+    document.querySelectorAll('.edit-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const user = btn.dataset.user;
+        const newPass = prompt(`Nueva contraseña para "${user}":`);
+        if (!newPass) return;
+        const res = await fetch(`/api/admin/${user}`, {
+          method: 'PUT',
+          headers: { 'Content-Type':'application/json' },
+          body: JSON.stringify({ newPassword: newPass })
+        });
+        if (res.ok) {
+          alert('Contraseña actualizada');
+          await loadStats();
+        } else {
+          const err = await res.json();
+          alert('Error: ' + err.error);
+        }
+      });
+    });
+
+    // 5) Gráfico
+    const data = [adminsCount, visits, simulations];
+    const ctx  = document.getElementById('statsChart').getContext('2d');
+    if (chart) {
+      chart.data.datasets[0].data = data;
+      chart.update();
+    } else {
+      chart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+          labels: ['Administradores','Visitas','Simulaciones'],
+          datasets: [{ data, hoverOffset:20 }]
+        },
+        options: { responsive:true, plugins:{ legend:{ position:'bottom' } } }
+      });
+    }
+  }
+
+  // Agregar admin
+  document.getElementById('addAdminBtn').onclick = async () => {
+    const user = prompt('Username del nuevo admin:');
+    if (!user) return;
+    const pass = prompt(`Contraseña para "${user}":`);
+    if (!pass) return;
+    const res = await fetch('/api/admin',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ username:user,password:pass })
+    });
+    if (!res.ok) return alert('Error al agregar');
+    await loadStats();
+  };
+
+  loadStats();
+});
+</script>
+
+
+</body>
+</html>

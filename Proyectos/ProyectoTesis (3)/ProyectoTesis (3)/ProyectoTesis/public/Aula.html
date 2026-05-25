@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aula Solar - EcoPower Grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;500;700&display=swap" rel="stylesheet"/>
+  <style>
+
+.video-bg .aula-text h2,
+.video-bg .aula-text p {
+  color: #ffffff;
+}
+    
+    .video-bg {
+      position: relative;
+      overflow: hidden;
+      padding: 4rem 5%;
+      background: #000;
+    }
+    .video-bg .bg-video {
+      position: absolute;
+      top: 50%; left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto; height: auto;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      object-fit: cover;
+      opacity: 0.6;
+    }
+    .video-bg .aula-text,
+    .video-bg img {
+      position: relative;
+      z-index: 1;
+    }
+    
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --gold: #c1aa4b;
+      --dark: #111;
+      --light: #f5f5f5;
+      --overlay: rgba(0,0,0,0.6);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Roboto', sans-serif; color: var(--dark); background: var(--light); }
+
+   
+    .navbar {
+      position: absolute;
+      top: 0; left: 0; width: 100%;
+      background: var(--dark);
+      z-index: 10;
+    }
+    .navbar .container {
+      width: 90%; max-width: 1200px;
+      margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 0;
+    }
+    .navbar .logo {
+      display: flex; align-items: center;
+      color: var(--light);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .navbar .logo img {
+      width: 50px; margin-right: 0.5rem;
+      transition: transform 0.2s ease;
+    }
+ 
+    .navbar .logo img:hover {
+      transform: scale(1.1);
+    }
+    .navbar nav ul {
+      list-style: none;
+      display: flex; gap: 1.5rem;
+    }
+    .navbar nav ul li a {
+      color: var(--light);
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .navbar nav ul li a:hover,
+    .navbar nav ul li a.active {
+      color: var(--gold);
+    }
+    .navbar .contact {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .navbar .contact img { width: 20px; }
+
+   
+    main { padding-top: 5rem; }
+
+    
+    .aula {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      align-items: center;
+      padding: 4rem 5%;
+    }
+    .aula img {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .aula-text h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+    .aula-text p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+    .aula-text .btn {
+      background: var(--gold);
+      color: var(--light);
+      padding: 0.75rem 2rem;
+      border-radius: 50px;
+      font-weight: 500;
+      display: inline-block;
+      transition: background 0.3s;
+    }
+    .aula-text .btn:hover { background: #a58f3e; }
+
+   
+.gallery {
+  padding: 0 2%;
+}
+.gallery h2 {
+  text-align: center;
+  margin: 2rem 0 1rem;
+  font-size: 2rem;
+  color: var(--dark);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(320px, 1fr));
+  gap: 1.5rem;
+  justify-content: center;
+  margin: 0 auto 4rem;
+}
+.gallery-item img {
+  width: 100%;
+  border-radius: 8px;
+  display: block;
+}
+.gallery-item .caption {
+  text-align: center;
+  margin-top: 0.5rem;
+  font-weight: 500;
+  color: var(--dark);
+}
+
+@media (max-width: 900px) {
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    margin: 0 2% 4rem;
+  }
+}
+
+
+   
+    .info {
+      padding: 0 5%;
+    }
+    .info h2 {
+      text-align: center;
+      margin: 2rem 0 1rem;
+      font-size: 2rem;
+      color: var(--dark);
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    .info-card {
+      background: var(--gold);
+      color: var(--light);
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .info-card h3 {
+      margin-bottom: 0.75rem;
+      font-size: 1.1rem;
+    }
+    .info-card p {
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+      .aula { grid-template-columns: 1fr; text-align: center; }
+    }
+
+    
+    .footer {
+      background: var(--dark);
+      color: var(--light);
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="./img/logogrid.png" alt="Logo EcoPower Grid">
+        EcoPowerGrid
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#features">Servicios</a></li>
+          <li><a href="index.html#benefits">Beneficios</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+          <li><a href="index.html#motivation">Sobre Nosotros</a></li>
+          <li><a href="aula.html" class="active">Aula</a></li>
+          <li><a href="gallery.html">Galería</a></li>
+        </ul>
+      </nav>
+      <a href="https://wa.me/593990573405" class="contact" target="_blank" rel="noopener noreferrer">
+  <img src="https://img.icons8.com/ios-filled/50/000000/whatsapp.png" alt="WhatsApp">
+  +593 99 057 3405
+</a>
+    </div>
+  </header>
+
+  <main>
+    
+    <section class="aula video-bg">
+      <video class="bg-video" autoplay muted loop playsinline>
+        <source src="img/solcito.mp4" type="video/mp4">
+        </video>
+
+      <div class="aula-text">
+        <h2>Instalación Solar en el Aula</h2>
+        <p>
+          En esta aula del Instituto Tecnológico Universitario ISMAC instalamos un
+          sistema fotovoltaico que alimenta iluminación LED, ventiladores y equipo
+          multimedia. Gracias al panel instalado, el aula puede funcionar de forma
+          autónoma durante las horas de sol y reducir la factura eléctrica.
+        </p>
+        <a href="#gallery-aula" class="btn">Ver instalación</a>
+      </div>
+      <div>
+        <img src="./img/Aulalogo.png" alt="Aula con panel solar">
+      </div>
+    </section>
+
+        <!-- Simulación Solar Avanzada -->
+  <section id="simulation" style="padding: 4rem 5%; background: #fff;">
+    <h2 style="text-align:center; margin-bottom:1rem;">Simulación de Generación Solar</h2>
+    <div style="max-width:800px; margin:0 auto; text-align:center;">
+
+      
+      <canvas id="solarCanvas" width="800" height="300"
+        style="border:1px solid #ccc; border-radius:8px; display:block; margin:0 auto;">
+      </canvas>
+
+      
+      <div style="margin:1.5rem 0;">
+        <label>Ángulo del Sol: <span id="angleVal">45°</span></label><br/>
+        <input type="range" id="sunAngle" min="0" max="180" value="45" style="width:100%;"/>
+
+        <label style="margin-top:1rem; display:block;">
+          Tilt del panel: <span id="tiltVal">20°</span>
+        </label>
+        <input type="range" id="panelTilt" min="0" max="90" value="20" style="width:100%;"/>
+
+        <label style="margin-top:1rem; display:block;">
+          Temperatura (°C):
+          <input type="number" id="tempVal" value="25" style="width:60px; text-align:center;"/>
+        </label>
+      </div>
+
+      
+      <div style="background:#eee; border-radius:8px; overflow:hidden; margin:0 auto; width:80%; height:20px;">
+        <div id="powerBar" style="height:100%; width:0; background:var(--gold);"></div>
+      </div>
+      <p>Potencia relativa: <span id="powerPct">0%</span></p>
+      <p>Potencia estimada: <strong><span id="powerW">0</span> W</strong></p>
+
+      
+      <h3 style="margin-top:2rem;">Perfil diario estimado (6 h–18 h)</h3>
+      <canvas id="profileChart" width="800" height="200"
+        style="border:1px solid #ccc; border-radius:8px; display:block; margin:0 auto;">
+      </canvas>
+    </div>
+  </section>
+
+  <script>
+  (function(){
+    const nominalWp = 250; // Wp nominales
+
+    // Elementos
+    const canvas = document.getElementById('solarCanvas');
+    const ctx    = canvas.getContext('2d');
+    const slider = document.getElementById('sunAngle');
+    const tiltSl = document.getElementById('panelTilt');
+    const tempIn = document.getElementById('tempVal');
+    const angleLabel = document.getElementById('angleVal');
+    const tiltLabel  = document.getElementById('tiltVal');
+    const powerBar   = document.getElementById('powerBar');
+    const powerPct   = document.getElementById('powerPct');
+    const powerW     = document.getElementById('powerW');
+    const chartCvs   = document.getElementById('profileChart');
+    const chartCtx   = chartCvs.getContext('2d');
+
+   
+    function drawScene(angleDeg, tiltDeg, temp){
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0,0,w,h);
+
+      // Radianes
+      const a = angleDeg * Math.PI/180;
+      const t = tiltDeg * Math.PI/180;
+
+      
+      const sunX = w * (angleDeg/180);
+      const sunY = h * (0.8 - 0.6 * Math.sin(a));
+
+     
+      const sky = ctx.createLinearGradient(0,0,0,h);
+      sky.addColorStop(0, '#87CEEB');
+      sky.addColorStop(1, '#fff');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0,0,w,h);
+
+     
+      ctx.beginPath();
+      ctx.arc(sunX,sunY,30,0,2*Math.PI);
+      ctx.fillStyle = '#FFD700';
+      ctx.fill();
+
+      
+      const panelW=200, panelH=20;
+      const px=(w-panelW)/2, py=h-panelH-30;
+      ctx.save();
+      ctx.translate(px+panelW/2, py+panelH/2);
+      ctx.rotate(-t);
+      ctx.fillStyle='#444';
+      ctx.fillRect(-panelW/2,-panelH/2,panelW,panelH);
+      ctx.strokeStyle='#222';
+      ctx.strokeRect(-panelW/2,-panelH/2,panelW,panelH);
+      ctx.restore();
+
+      // Eficiencia por temperatura
+      const tempLoss = Math.max(0,(temp-25)*0.005);
+      
+      const diffAng = Math.abs(angleDeg - tiltDeg) * Math.PI/180;
+      const intensity = Math.max(0, Math.cos(diffAng)) * (1 - tempLoss);
+
+      
+      const pct = Math.round(intensity*100);
+      powerBar.style.width = pct+'%';
+      powerPct.textContent = pct+'%';
+      const watts = Math.round(nominalWp * intensity);
+      powerW.textContent = watts;
+    }
+
+   
+    function drawProfile(tiltDeg, temp){
+      const ctx2 = chartCtx;
+      const w = chartCvs.width, h = chartCvs.height;
+      ctx2.clearRect(0,0,w,h);
+      ctx2.beginPath();
+      ctx2.strokeStyle = '#c1aa4b';
+      ctx2.lineWidth = 2;
+    
+      for(let i=0;i<=12;i++){
+        const hour = 6+i;
+        const sunAngle = Math.max(0,Math.sin((i/12)*Math.PI))*90; 
+        const diff = Math.abs(sunAngle-tiltDeg)*Math.PI/180;
+        const tempLoss = Math.max(0,(temp-25)*0.005);
+        const val = Math.max(0, Math.cos(diff))*(1-tempLoss);
+        const x = (w/12)*i;
+        const y = h - val*h;
+        if(i===0) ctx2.moveTo(x,y);
+        else ctx2.lineTo(x,y);
+      }
+      ctx2.stroke();
+     
+      ctx2.strokeStyle='#888';
+      ctx2.lineWidth=1;
+      
+      ctx2.beginPath();
+      ctx2.moveTo(0,h);
+      ctx2.lineTo(w,h);
+      ctx2.stroke();
+    }
+
+    
+    function update(){
+      const ang = +slider.value;
+      const tilt= +tiltSl.value;
+      const temp= +tempIn.value;
+      angleLabel.textContent = ang+'°';
+      tiltLabel.textContent  = tilt+'°';
+      drawScene(ang, tilt, temp);
+      drawProfile(tilt, temp);
+    }
+
+  
+    [slider, tiltSl, tempIn].forEach(el => el.addEventListener('input', update));
+
+    
+    update();
+  })();
+  </script>
+
+
+
+   
+    <section id="gallery-aula" class="gallery">
+      <h2>Galería de la instalación en el aula</h2>
+      <div class="gallery-grid">
+      
+        <div class="gallery-item">
+          <img src="./img/machine.jfif" alt="Panel en techo">
+          <p class="caption">Inversor instalado en el aula</p>
+        </div>
+        <div class="gallery-item">
+          <img src="./img/foto2.jfif" alt="Conexión inversor">
+          <p class="caption">Panel solar instalado en el techo de la institucion</p>
+        </div>
+        <div class="gallery-item">
+          <img src="./img/pizarra.jfif" alt="Pruebas">
+          <p class="caption">Vista del pizarron del aula</p>
+        </div>
+        
+        <div class="gallery-item">
+          <img src="./img/ventilacion.jfif" alt="Instalación eléctrica">
+          <p class="caption">Funcionamiento de ventiladores</p>
+        </div>
+        <div class="gallery-item">
+          <img src="./img/solar inverter.jfif" alt="Montaje estructuras">
+          <p class="caption">Montaje de las estructuras de soporte</p>
+        </div>
+        <div class="gallery-item">
+          <img src="./img/foto6.jfif" alt="Revisión final">
+          <p class="caption">Revisión final y puesta en marcha</p>
+        </div>
+      </div>
+    </section>
+
+   
+    <section id="info-aula" class="info">
+      <h2>Detalles de la instalación</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Potencia del panel</h3>
+          <p>250 Wp</p>
+        </div>
+        <div class="info-card">
+          <h3>Tipo de inversor</h3>
+          <p>Microinversor Enphase IQ7</p>
+        </div>
+        <div class="info-card">
+          <h3>Autonomía</h3>
+          <p>Hasta 6 horas con luz solar media</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+ 
+  <footer class="footer">
+    © 2025 EcoPowerGrid. Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>
